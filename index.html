@@ -291,6 +291,7 @@ const CONFIG = {
   finaleMsg: "One last little thing before you go. Tap the button.",
   wish: "I wish you a year full of soft mornings, loud laughs, and every little thing that makes your eyes light up. And I hope I get to be there for all of it.",
   postcardNote: "Whatever the weather, my favorite place is beside you.",
+  musicSrc: "perfect.mp3",
   musicNotes: [523.25, 659.25, 783.99, 659.25, 587.33, 783.99, 1046.5, 783.99]
 };
 /* =================================================== */
@@ -522,16 +523,38 @@ function playPop(){
   burst.start(t);
 }
 
-/* ---------- gentle chime, plays only after a tap ---------- */
-let audioCtx = null, playing = false, timer = null;
+/* ---------- music: plays perfect.mp3, falls back to a gentle chime ---------- */
+let audioCtx = null, playing = false, timer = null, audioEl = null, songBroken = false;
 function toggleSound(){
   if(playing){ stopSound(); return; }
+  playing = true;
+  $("soundBtn").textContent = "♪ Sound: on";
+  if(trySong()) return;
+  startChime();
+}
+function trySong(){
+  if(!CONFIG.musicSrc || songBroken) return false;
+  if(!audioEl){
+    audioEl = new Audio(CONFIG.musicSrc);
+    audioEl.loop = true;
+    audioEl.volume = 0.6;
+    audioEl.addEventListener("error", songError);
+  }
+  const p = audioEl.play();
+  if(p && p.catch) p.catch(songError);
+  return true;
+}
+function songError(){
+  if(songBroken) return;
+  songBroken = true;
+  if(audioEl) audioEl.pause();
+  if(playing) startChime();
+}
+function startChime(){
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     if(audioCtx.state === "suspended") audioCtx.resume();
   } catch(err){ return; }
-  playing = true;
-  $("soundBtn").textContent = "♪ Sound: on";
   playLoop();
 }
 function playLoop(){
@@ -552,7 +575,8 @@ function playLoop(){
   timer = setTimeout(playLoop, notes.length * 0.42 * 1000 + 1200);
 }
 function stopSound(){
-  playing = false; clearTimeout(timer);
+  playing = false; clearTimeout(timer); timer = null;
+  if(audioEl) audioEl.pause();
   $("soundBtn").textContent = "♪ Sound: off";
 }
 </script>
