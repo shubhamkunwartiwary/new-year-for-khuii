@@ -8,7 +8,7 @@
   :root{--night:#141029;--plum:#211b3a;--cream:#fff5e8;--ink:#3a2417;--pink:#f29aab;--rose:#e37b93;--gold:#ffc96b;--lav:#c9b8ff}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;min-height:100vh;font-family:"Segoe UI",system-ui,sans-serif;color:var(--cream);overflow-x:hidden;
+  body{margin:0;min-height:100vh;min-height:100dvh;font-family:"Segoe UI",system-ui,sans-serif;color:var(--cream);overflow-x:hidden;
     background:radial-gradient(circle at 50% 0%,#33265f,var(--night) 65%) fixed}
   /* ---------- sky (lanterns, snow, stars) ---------- */
   .sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
@@ -24,12 +24,13 @@
 
   /* ---------- sound button ---------- */
   .sound{position:fixed;top:14px;right:14px;display:flex;align-items:center;gap:8px;background:#ffffff16;border:1px solid #ffffff30;
-    color:var(--cream);padding:9px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:.8rem;z-index:5;backdrop-filter:blur(6px)}
-  .sound:hover{border-color:var(--gold);color:var(--gold)}
+    color:var(--cream);padding:9px 14px;min-height:44px;border-radius:999px;cursor:pointer;font:inherit;font-size:.8rem;z-index:5;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent}
 
   /* ---------- scenes ---------- */
-  main{position:relative;z-index:1}
-  .scene{display:none;min-height:100vh;padding:64px 16px 44px;align-items:center}
+  main{position:relative}
+  .btn,.env,.env-wrap,.finale-panel,.wish-box,.postcard,.card{position:relative;z-index:3}
+  .scene{display:none;min-height:100vh;min-height:100dvh;padding:72px 16px 44px;align-items:center}
   .scene.active{display:flex;flex-direction:column;animation:fade .55s ease}
   .wrap{margin:auto 0;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center}
   @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -39,24 +40,23 @@
   p{max-width:34ch;line-height:1.6;opacity:.9;margin:6px 0}
   .eyebrow{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:.9;margin-bottom:10px}
   .btn{margin-top:20px;padding:14px 28px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--gold),var(--pink));
-    color:#3a1d26;font:inherit;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 10px 28px #f29aab55;transition:transform .2s}
-  .btn:hover{transform:translateY(-2px)}
+    color:#3a1d26;font:inherit;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 10px 28px #f29aab55;transition:transform .2s;
+    -webkit-tap-highlight-color:transparent;max-width:100%}
   .btn:active{transform:scale(.97)}
-  .btn.ghost{background:none;border:1px solid #ffffff38;color:var(--cream);box-shadow:none;font-weight:500}
-  .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .btn.ghost{background:none;border:1px solid #ffffff66;color:var(--cream);box-shadow:none;font-weight:500}
 
   /* ---------- countdown ---------- */
-  .flip{display:flex;gap:8px;justify-content:center;margin:16px 0 2px}
-  .tile{background:#ffffff12;border:1px solid #ffffff22;border-radius:14px;padding:10px 10px;min-width:64px}
+  .flip{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 2px}
+  .tile{background:#ffffff12;border:1px solid #ffffff26;border-radius:14px;padding:10px 10px;min-width:64px}
   .tile b{display:block;font-size:1.55rem;color:var(--gold)}
-  .tile span{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+  .tile span{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;opacity:.88}
   .cd-label{font-size:.82rem;opacity:.65;margin-top:4px}
 
   /* ---------- memory envelopes (idea 1) ---------- */
   .envs{width:100%;max-width:380px;margin-top:14px;display:flex;flex-direction:column;gap:12px}
   .env{background:#ffffff10;border:1px solid #ffffff26;border-radius:16px;padding:20px 18px;cursor:pointer;
-    position:relative;text-align:left;transition:transform .25s,border-color .25s;backdrop-filter:blur(4px)}
-  .env:hover{transform:translateY(-3px);border-color:#ffc96b88}
+    position:relative;text-align:left;transition:transform .25s,border-color .25s;
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);-webkit-tap-highlight-color:transparent}
   .env .seal{width:38px;height:38px;border-radius:50%;background:var(--pink);color:#5a1f2e;font-size:1rem;
     display:flex;align-items:center;justify-content:center;margin:0 auto 8px;box-shadow:0 0 0 4px #f29aab30}
   .env small{display:block;letter-spacing:.14em;text-transform:uppercase;font-size:.7rem;opacity:.7;text-align:center}
@@ -70,7 +70,9 @@
   .env.open .note{display:block}
 
   /* ---------- letter envelope (idea 2 + 1) ---------- */
-  .env-wrap{position:relative;width:100%;max-width:380px;min-height:340px;display:flex;align-items:center;justify-content:center;margin-top:10px}
+  .env-wrap{position:relative;width:100%;max-width:380px;min-height:340px;display:flex;align-items:center;justify-content:center;margin-top:10px;
+    border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .env-wrap.open{cursor:default}
   .envelope{position:relative;width:240px;height:150px;border-radius:10px;background:#f7d9c4;box-shadow:0 16px 36px #0008;
     cursor:pointer;transition:transform .6s,opacity .4s}
   .flap{position:absolute;left:0;top:0;width:0;height:0;border-left:120px solid transparent;border-right:120px solid transparent;
@@ -95,9 +97,9 @@
   .progress{width:min(100%,300px);margin:14px auto 18px;font-size:.84rem;opacity:.8}
   .bar{height:6px;border-radius:999px;background:#ffffff1f;overflow:hidden;margin-top:7px}
   .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .4s ease}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;width:100%}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;width:100%}
   .card{position:relative;border:0;padding:0;background:transparent;border-radius:16px;cursor:pointer;font:inherit;color:inherit;
-    aspect-ratio:1/1.12;perspective:900px;-webkit-tap-highlight-color:transparent}
+    aspect-ratio:1/1.24;perspective:900px;-webkit-tap-highlight-color:transparent}
   .card .inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.4,.1,.2,1)}
   .card.open .inner{transform:rotateY(180deg)}
   .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;
@@ -105,26 +107,27 @@
   .front{background:linear-gradient(150deg,#fff,#ffe7ee);border:1px solid #fff;overflow:hidden}
   .front::before{content:"";position:absolute;top:-30%;left:-10%;width:120%;height:60%;background:#f7c7d3;
     clip-path:polygon(0 0,100% 0,50% 100%);opacity:.8}
-  .front .num{position:relative;width:38px;height:38px;border-radius:50%;background:var(--rose);color:#fff;
-    display:flex;align-items:center;justify-content:center;font-weight:600;box-shadow:0 0 0 5px #e37b9326}
-  .front small{position:relative;margin-top:10px;letter-spacing:.14em;text-transform:uppercase;font-size:.62rem;color:#7a4453;opacity:.85}
-  .back{transform:rotateY(180deg);background:var(--cream);border:1px solid #fff;gap:6px}
-  .back .ico{font-size:1.5rem}
-  .back p{margin:0;font-family:Georgia,serif;line-height:1.4;font-size:.82rem;color:var(--ink);max-width:none}
-  .back small{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#b24b65}
+  .front .num{position:relative;width:38px;height:38px;border-radius:50%;background:var(--rose);color:#3a1d26;
+    display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 0 0 5px #e37b9326}
+  .front small{position:relative;margin-top:10px;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;color:#6b3341;opacity:1}
+  .back{transform:rotateY(180deg);background:var(--cream);border:1px solid #fff;gap:4px;padding:10px 8px}
+  .back .ico{font-size:1.25rem;line-height:1}
+  .back p{margin:0;font-family:Georgia,serif;line-height:1.35;font-size:.78rem;color:var(--ink);max-width:none}
+  .back small{display:none;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:#9c3d56}
+  .card.special .back small{display:block}
   .card.special .front{background:linear-gradient(150deg,#fff4dc,#ffd9a8);border-color:#ffe4b8}
   .card.special .front::before{background:#ffca85}
   .card.special .front .num{background:var(--ink);color:#ffd9a8}
   .finale-panel{width:100%;max-width:480px;margin-top:18px;background:#ffffff12;border:1px solid #ffffff26;border-radius:20px;
-    padding:22px 20px;display:none;animation:fade .6s ease;backdrop-filter:blur(6px)}
+    padding:22px 20px;display:none;animation:fade .6s ease;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
   .finale-panel.show{display:block}
   .finale-panel p{margin:6px auto 0}
   .finale-panel .date{font-family:Georgia,serif;color:var(--gold);font-size:1.05rem;margin-top:8px}
 
   /* ---------- finale & postcard (idea 1 + 5) ---------- */
   .wish-btn-margin{margin-top:22px}
-  .wish-reveal{width:100%;max-width:380px;max-height:0;opacity:0;overflow:hidden;transition:max-height .7s ease,opacity .5s ease,margin .6s ease}
-  .wish-reveal.show{max-height:420px;opacity:1;margin-top:20px}
+  .wish-reveal{width:100%;max-width:380px;max-height:0;opacity:0;overflow:hidden;visibility:hidden;transition:max-height .9s ease,opacity .5s ease,margin .6s ease}
+  .wish-reveal.show{max-height:1400px;opacity:1;margin-top:20px;visibility:visible}
   .wish-box{background:var(--cream);color:var(--ink);border-radius:18px;padding:20px 20px 18px;text-align:left;font-family:Georgia,serif;
     line-height:1.7;box-shadow:0 16px 36px #0007}
   .wish-box b{display:block;color:#b24b65;margin-bottom:6px;font-family:"Segoe UI",sans-serif;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
@@ -133,42 +136,54 @@
   .postcard.show{display:block}
   .postcard .stamp{position:absolute;top:18px;right:18px;border:2px dashed var(--pink);border-radius:8px;padding:5px 8px;
     font-size:.68rem;color:#a2495d;font-family:"Segoe UI",sans-serif}
-  .postcard h2{font-family:Georgia,serif;font-weight:500;margin:0 0 6px;font-size:1.35rem;color:var(--ink)}
+  .postcard h2{font-family:Georgia,serif;font-weight:500;margin:0 0 6px;font-size:1.35rem;color:var(--ink);padding-right:84px}
   .postcard p{color:var(--ink);opacity:.85;margin:4px 0;font-family:Georgia,serif;max-width:26ch}
   .postcard .pdate{color:#a2495d;font-family:"Segoe UI",sans-serif;font-size:.8rem;margin-top:14px;opacity:.9}
   .postcard .btn.ghost{color:#7a3448;border-color:#e37b93aa;margin-top:16px}
-  .postcard .btn.ghost:hover{color:#b24b65;border-color:#e37b93}
 
   /* ---------- effects ---------- */
-  i.confetti{position:fixed;top:-14px;width:8px;height:14px;border-radius:2px;opacity:.9;animation:fall linear forwards;
+  i.confetti{position:fixed;top:-14px;width:8px;height:14px;border-radius:2px;opacity:0;animation:fall linear forwards;
     pointer-events:none;z-index:20}
-  @keyframes fall{to{transform:translateY(110vh) rotate(620deg);opacity:.15}}
-  .spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:20;animation:sparkup .9s ease-out forwards}
-  @keyframes sparkup{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+  @keyframes fall{from{transform:translateY(0) rotate(0);opacity:.9}to{transform:translateY(110vh) rotate(620deg);opacity:.15}}
+  .spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:20;opacity:0;animation:sparkup .9s ease-out forwards}
+  @keyframes sparkup{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
   /* lantern firecracker pop */
   .fx{position:fixed;width:0;height:0;pointer-events:none;z-index:30}
-  .fx .flash{position:absolute;left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;
+  .fx .flash{position:absolute;left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;opacity:0;
     background:radial-gradient(circle,#fff,#ffd166 45%,transparent 72%);animation:fxflash .45s ease-out forwards}
   @keyframes fxflash{0%{transform:scale(.4);opacity:1}100%{transform:scale(4.6);opacity:0}}
-  .fx .ring{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;border:3px solid #ffd98a;
+  .fx .ring{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;border:3px solid #ffd98a;opacity:0;
     animation:fxring .55s ease-out forwards}
-  @keyframes fxring{to{transform:scale(4.8);opacity:0}}
-  .fx .bp{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;
+  @keyframes fxring{from{transform:scale(1);opacity:1}to{transform:scale(4.8);opacity:0}}
+  .fx .bp{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;opacity:0;
     animation:fxbp .95s cubic-bezier(.15,.7,.3,1) forwards}
   @keyframes fxbp{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(.25);opacity:0}}
 
+  @media (hover:hover) and (pointer:fine){
+    .sound:hover{border-color:var(--gold);color:var(--gold)}
+    .btn:hover{transform:translateY(-2px)}
+    .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+    .env:hover{transform:translateY(-3px);border-color:#ffc96b88}
+    .postcard .btn.ghost:hover{color:#b24b65;border-color:#e37b93}
+  }
+  .btn:focus-visible,.card:focus-visible,.env:focus-visible,.env-wrap:focus-visible,.sound:focus-visible{
+    outline:3px solid #fff;outline-offset:3px;border-radius:14px}
+  .card:focus-visible{outline-color:#3a1030}
+  .wish-box:focus{outline:none}
+  .wish-box:focus-visible{outline:3px solid #fff;outline-offset:4px}
   @media (min-width:720px){
     .grid{grid-template-columns:repeat(4,1fr)}
   }
   @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
     *{animation:none!important;transition:none!important}
-    .sky .lantern,.sky .snow{display:none}
+    .sky .lantern,.sky .snow,.fx,.spark,i.confetti,#lampHint{display:none}
   }
 </style>
 </head>
 <body>
   <div class="sky" id="sky" aria-hidden="true"></div>
-  <button class="sound" id="soundBtn" onclick="toggleSound()">♪ Sound: off</button>
+  <button class="sound" id="soundBtn" type="button" aria-pressed="false" onclick="toggleSound()"><span aria-hidden="true">♪</span> Sound: <span id="soundState">off</span></button>
 
   <main>
     <!-- SCENE 1: opening + countdown -->
@@ -180,7 +195,7 @@
         <div class="flip" id="flip"></div>
         <p class="cd-label" id="cdLabel">until the new year</p>
         <button class="btn" onclick="go('s-memories')">Open your postbox</button>
-        <p class="hint">Psst. Tap the flying lamps ✦</p>
+        <p class="hint" id="lampHint">Psst. Tap a flying lamp</p>
       </div>
     </section>
 
@@ -199,8 +214,8 @@
     <section id="s-letter" class="scene">
       <div class="wrap">
         <div class="eyebrow">A letter for you</div>
-        <h1>Some words I mean</h1>
-        <div class="env-wrap" id="envWrap" onclick="openLetter()">
+        <h1>Some words I really mean</h1>
+        <div class="env-wrap" id="envWrap" role="button" tabindex="0" aria-label="Open the letter" aria-expanded="false" onclick="openLetter()" onkeydown="if((event.key==='Enter'||event.key===' ')&&!event.repeat){event.preventDefault();openLetter()}">
           <div class="envelope" id="envelope">
             <div class="flap"></div>
             <div class="env-body"><div class="seal">♥</div></div>
@@ -228,7 +243,7 @@
         </div>
         <div class="grid" id="grid"></div>
         <div class="finale-panel" id="finalePanel">
-          <h2>A date, saved for us</h2>
+          <h2>An evening for us and some hanky panky?</h2>
           <div class="date" id="savedDate"></div>
           <p>All 12 wishes opened. Ready for the last part?</p>
           <button class="btn" onclick="go('s-finale')">One last thing…</button>
@@ -242,9 +257,9 @@
         <div class="eyebrow" id="finaleLine">For you</div>
         <h1 id="finaleTitle">Happy New Year, <em id="finaleName"></em>!</h1>
         <p id="finaleMsg"></p>
-        <button class="btn wish-btn-margin" id="wishBtn" onclick="revealWish(event)">Tap for your wish</button>
+        <button class="btn wish-btn-margin" id="wishBtn" onclick="revealWish(event)">Tap to see my wish for you</button>
 
-        <div class="wish-reveal" id="wishReveal">
+        <div class="wish-reveal" id="wishReveal" aria-live="polite">
           <div class="wish-box">
             <b>My wish for you</b>
             <span id="wishText"></span>
@@ -254,7 +269,7 @@
             <h2>For <span id="pName"></span></h2>
             <p id="pNote"></p>
             <div class="pdate" id="pDate"></div>
-            <button class="btn ghost" style="margin-top:14px" onclick="location.reload()">Replay our night</button>
+            <button class="btn ghost" style="margin-top:14px" onclick="window.scrollTo(0,0);location.reload()">Read it all again</button>
           </div>
         </div>
       </div>
@@ -267,26 +282,26 @@ const CONFIG = {
   herName: "Khuii",
   intro: "Thank you for being my favorite part of this year. I made you a little postbox in the snow.",
   memories: [
-    {label:"When we started talking", text:"So you remember the extra classes during the winter vacation in Daffodil? I still hold that memory precious. It is one of the few times I got to have a proper conversation with you, and some of my best memories from that time."},
-    {label:"When we started dating", text:"Lol, remember when we decided to start dating after a yes-no game?"},
-    {label:"Our first kiss", text:"Well, I don't know how much it means to you, but that kiss in the bus is the most precious memory of my whole life. And I truly mean it."}
+    {label:"When we started talking", text:"Do you remember the extra classes during the winter vacation at Daffodil? I still hold that memory dear. It is one of the few times I got to have a proper conversation with you, and one of my best memories from that time."},
+    {label:"When we started dating", text:"Lol, do you remember when we started dating after a yes-no game?"},
+    {label:"Our first kiss", text:"I don't know how much it means to you, but that kiss on the bus is the most precious memory of my whole life. And I truly mean it."}
   ],
-  letter: "My dear Khuii, thank you for this year, for every laugh, every silly fight, and every quiet evening. I cannot wait to fill the next one with more of you.",
+  letter: "My dear Khuii, thank you for this year, for every laugh, every silly fight, and every quiet evening. I can't wait to fill the next one with more of you.",
   sign: "Your Kheppa",
-  ps: "P.S. I'm sorry I haven't been able to do anything but make these websites for you, Khuii. I promise to get you a ring once I'm back.",
+  ps: "P.S. I'm sorry I haven't been able to do anything but make this website for you, Khuii. I promise to get you a ring once I'm back.",
   wishes: [
     {ico:"🧸", wish:"A slow, lazy morning with nowhere to be."},
     {ico:"🍿", wish:"A movie night where you pick the film. Yes, really."},
     {ico:"🌷", wish:"Flowers on a random Tuesday, just because."},
-    {ico:"🌹", wish:"Going on our first date."},
-    {ico:"🤍", wish:"Spending more time together."},
+    {ico:"🌹", wish:"Our first proper date."},
+    {ico:"🤍", wish:"More time together."},
     {ico:"🎨", wish:"A messy little craft day, just the two of us."},
     {ico:"🌊", wish:"Sunset by the water, your head on my shoulder."},
     {ico:"📸", wish:"A silly photo booth strip we keep forever."},
     {ico:"🍰", wish:"A cake we bake together and eat straight from the pan."},
     {ico:"⭐", wish:"A night of stargazing and big, silly dreams."},
-    {ico:"🎁", wish:"One small surprise you didn't see coming."},
-    {ico:"💌", wish:"One whole year of us.", savedDate: "Dinner at our favorite place · Friday, 8 pm"}
+    {ico:"🎁", wish:"One small surprise you won't see coming."},
+    {ico:"💌", wish:"One whole year of us.", savedDate: "Don't worry, I will keep it safe."}
   ],
   finaleMsg: "One last little thing before you go. Tap the button.",
   wish: "I wish you a year full of soft mornings, loud laughs, and every little thing that makes your eyes light up. And I hope I get to be there for all of it.",
@@ -298,37 +313,61 @@ const CONFIG = {
 
 const $ = id => document.getElementById(id);
 
+/* December counts down to next year; January celebrates this year */
+function newYearInfo(now){
+  now = now || new Date();
+  if(now.getMonth() === 0) return { newYear: now.getFullYear(), done: true };
+  return { newYear: now.getFullYear() + 1, done: false };
+}
+
 /* fill text from CONFIG */
+const wishList = Array.isArray(CONFIG.wishes) ? CONFIG.wishes : [];
+const wishTotal = wishList.length;
+const specialWish = wishList.find(w => w && w.savedDate) || wishList[wishList.length - 1] || null;
+const specialIndex = specialWish ? wishList.indexOf(specialWish) : wishList.length - 1;
+const NY0 = newYearInfo();
 $("herName").textContent = CONFIG.herName;
-$("introMsg").textContent = CONFIG.intro;
-$("toLine").textContent = "A little something for " + CONFIG.herName;
+$("introMsg").textContent = CONFIG.intro || "";
+$("toLine").textContent = "A little something for you";
 $("letterTo").textContent = "To " + CONFIG.herName + ",";
 $("letterText").textContent = CONFIG.letter;
 $("sign").textContent = CONFIG.sign;
 $("letterPs").textContent = CONFIG.ps;
 $("finaleName").textContent = CONFIG.herName;
 $("finaleMsg").textContent = CONFIG.finaleMsg;
-$("finaleLine").textContent = "For " + CONFIG.herName;
+$("finaleLine").textContent = "For you";
 $("wishText").textContent = CONFIG.wish + " " + CONFIG.sign;
 $("pName").textContent = CONFIG.herName;
 $("pNote").textContent = CONFIG.postcardNote;
-$("yearLine").textContent = "12 little wishes for us · " + new Date().getFullYear();
-$("stampYear").textContent = String(new Date().getFullYear() + 1);
-$("savedDate").textContent = CONFIG.wishes[11].savedDate || "";
-$("pDate").textContent = new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
-$("finaleTitle").innerHTML = "Happy New Year,<br><em>" + CONFIG.herName + "</em>!";
+$("yearLine").textContent = wishTotal + " little wishes for us · " + NY0.newYear;
+$("stampYear").textContent = String(NY0.newYear);
+$("savedDate").textContent = (specialWish && specialWish.savedDate) || "";
+$("count").textContent = "0 of " + wishTotal + " opened";
+$("pDate").textContent = new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+(function buildFinaleTitle(){
+  const el = $("finaleTitle");
+  el.textContent = "";
+  el.appendChild(document.createTextNode("Happy New Year,"));
+  el.appendChild(document.createElement("br"));
+  const em = document.createElement("em");
+  em.textContent = CONFIG.herName;
+  el.appendChild(em);
+  el.appendChild(document.createTextNode("!"));
+})();
 
 /* ---------- scene switch ---------- */
 function go(id){
+  const target = $(id);
+  if(!target) return;
   document.querySelectorAll(".scene").forEach(s=>s.classList.remove("active"));
-  $(id).classList.add("active");
-  window.scrollTo(0,0);
+  target.classList.add("active");
+  window.scrollTo({top:0, left:0, behavior:"auto"});
 }
 
 /* ---------- night sky ---------- */
 (function buildSky(){
   const sky = $("sky");
-  for(let i=0;i<60;i++){
+  for(let i=0;i<30;i++){
     const s = document.createElement("i"); s.className = "star";
     const size = 1 + Math.random()*2.2;
     s.style.width = s.style.height = size + "px";
@@ -339,20 +378,31 @@ function go(id){
     sky.appendChild(s);
   }
   const lanternColors = ["#ffc96b","#f29aab","#c9b8ff","#fff5e8","#8fd6ff","#ff9f6b"];
+  let lanternTimer = null;
+  function sceneOneActive(){ return $("s-open").classList.contains("active"); }
+  function lanternCount(){ return sky.querySelectorAll(".lantern:not([data-popped='true'])").length; }
   function spawnLantern(){
+    if(lanternCount() >= 6) return;
     const l = document.createElement("div"); l.className = "lantern";
-    l.setAttribute("role", "button"); l.setAttribute("aria-label", "Flying lamp. Tap to pop it");
+    l.dataset.popped = "false";
     l.style.left = (8 + Math.random()*84) + "vw";
     l.style.animationDuration = (14 + Math.random()*10) + "s";
     l.style.animationDelay = (-Math.random()*20) + "s";
     l.addEventListener("pointerdown", event => popLantern(l, event));
     sky.appendChild(l);
   }
+  function scheduleLantern(){
+    clearTimeout(lanternTimer);
+    lanternTimer = setTimeout(()=>{
+      if(sceneOneActive() && lanternCount() < 6) spawnLantern();
+      scheduleLantern();
+    }, 1800 + Math.random()*3200);
+  }
   for(let i=0;i<6;i++) spawnLantern();
 
   function popLantern(l, event){
-    if(l.classList.contains("popped")) return;
-    l.classList.add("popped");
+    if(l.dataset.popped === "true") return;
+    l.dataset.popped = "true";
     const r = l.getBoundingClientRect();
     const cx = r.left + r.width/2, cy = r.top + r.height/2;
     l.remove();
@@ -376,9 +426,9 @@ function go(id){
       document.body.appendChild(fx);
       setTimeout(() => fx.remove(), 1300);
     }
-    setTimeout(spawnLantern, 1800 + Math.random()*3200);
+    scheduleLantern();
   }
-  for(let i=0;i<36;i++){
+  for(let i=0;i<24;i++){
     const s = document.createElement("div"); s.className = "snow";
     const size = 2 + Math.random()*4;
     s.style.width = s.style.height = size + "px";
@@ -391,72 +441,142 @@ function go(id){
 })();
 
 /* ---------- countdown ---------- */
+let lastNewYearShown = null;
 function tick(){
   const now = new Date();
-  let diff;
-  if(now.getMonth()===0 && now.getDate()===1) diff = 0;
-  else diff = new Date(now.getFullYear()+1,0,1) - now;
+  const info = newYearInfo(now);
+  if(info.newYear !== lastNewYearShown){
+    lastNewYearShown = info.newYear;
+    $("yearLine").textContent = wishTotal + " little wishes for us · " + info.newYear;
+    $("stampYear").textContent = String(info.newYear);
+  }
+  const flipEl = $("flip");
+  if(!flipEl) return;
+  if(info.done){
+    flipEl.innerHTML = "<div class='tile'><b>" + info.newYear + "</b><span>the new year is here</span></div>";
+    $("cdLabel").textContent = "";
+    return;
+  }
+  const diff = new Date(info.newYear, 0, 1) - now;
   if(diff <= 0){
-    $("flip").innerHTML = "<div class='tile'><b>✦</b><span>the new year is here</span></div>";
+    flipEl.innerHTML = "<div class='tile'><b>" + info.newYear + "</b><span>the new year is here</span></div>";
     $("cdLabel").textContent = "";
     return;
   }
   const d = Math.floor(diff/864e5), h = Math.floor(diff/36e5)%24, m = Math.floor(diff/6e4)%60, s = Math.floor(diff/1e3)%60;
-  $("flip").innerHTML = [[d,"days"],[h,"hours"],[m,"mins"],[s,"secs"]]
+  flipEl.innerHTML = [[d,"days"],[h,"hours"],[m,"mins"],[s,"secs"]]
     .map(([v,l])=>`<div class="tile"><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("");
 }
 tick(); setInterval(tick,1000);
 
 /* ---------- memory envelopes ---------- */
 let memoriesOpened = 0;
-$("envs").innerHTML = CONFIG.memories.map((m,i)=>`
-  <div class="env" role="button" tabindex="0" aria-label="Open memory ${i+1}" onclick="openMemory(this, ${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMemory(this,${i})}">
-    <div class="seal">♥</div>
-    <small>${m.label}</small>
-    <div class="note"><p>${m.text}</p></div>
-  </div>`).join("");
+const memoryList = Array.isArray(CONFIG.memories) ? CONFIG.memories : [];
+(function buildMemories(){
+  const wrap = $("envs");
+  wrap.textContent = "";
+  memoryList.forEach((m, i) => {
+    m = m || {};
+    const env = document.createElement("div");
+    env.className = "env";
+    env.setAttribute("role", "button");
+    env.setAttribute("tabindex", "0");
+    env.setAttribute("aria-expanded", "false");
+    env.setAttribute("aria-label", (m.label ? m.label + " — " : "") + "open memory " + (i+1) + " of " + memoryList.length);
+    env.addEventListener("click", () => openMemory(env));
+    env.addEventListener("keydown", ev => {
+      if(ev.repeat) return;
+      if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); openMemory(env); }
+    });
+    const seal = document.createElement("div");
+    seal.className = "seal"; seal.textContent = "♥";
+    const label = document.createElement("small");
+    label.textContent = m.label == null ? "" : String(m.label);
+    const note = document.createElement("div");
+    note.className = "note";
+    const p = document.createElement("p");
+    p.textContent = m.text == null ? "" : String(m.text);
+    note.appendChild(p);
+    env.append(seal, label, note);
+    wrap.appendChild(env);
+  });
+})();
 
-function openMemory(el, i){
-  if(el.classList.contains("open")) return;
+function openMemory(el){
+  if(!el || el.classList.contains("open")) return;
   el.classList.add("open");
+  el.setAttribute("aria-expanded", "true");
   memoriesOpened++;
-  if(memoriesOpened === CONFIG.memories.length) $("toLetter").style.display = "inline-block";
+  if(memoriesOpened === memoryList.length){
+    const b = $("toLetter");
+    b.style.display = "inline-block";
+    requestAnimationFrame(()=>{
+      b.scrollIntoView({behavior: "smooth", block: "center"});
+      try{ b.focus({preventScroll: true}); }catch(err){}
+    });
+  }
 }
 
 /* ---------- letter envelope ---------- */
 function openLetter(){
-  if($("envWrap").classList.contains("open")) return;
-  $("envWrap").classList.add("open");
-  $("letterHint").textContent = "Open again anytime ♥";
-  $("toWishes").style.display = "inline-block";
+  const wrap = $("envWrap");
+  if(wrap.classList.contains("open")) return;
+  wrap.classList.add("open");
+  wrap.setAttribute("aria-expanded", "true");
+  wrap.setAttribute("tabindex", "-1");
+  $("letterHint").textContent = "Letter opened ♥";
+  setTimeout(()=>{
+    const b = $("toWishes");
+    b.style.display = "inline-block";
+    requestAnimationFrame(()=>{
+      b.scrollIntoView({behavior: "smooth", block: "center"});
+      try{ b.focus({preventScroll: true}); }catch(err){}
+    });
+  }, 900);
 }
 
 /* ---------- 12 wishes ---------- */
 let wishesOpened = 0;
-$("grid").innerHTML = CONFIG.wishes.map((w,i)=>`
-  <button class="card ${i===11?'special':''}" role="button" aria-label="Open wish ${i+1}" onclick="flipWish(this, ${i})">
-    <div class="inner">
-      <div class="face front">
-        <div class="num">${i+1}</div>
-        <small>${i===11 ? "the last wish" : "open me"}</small>
-      </div>
-      <div class="face back">
-        <div class="ico">${w.ico}</div>
-        <p>${w.wish}</p>
-        <small>${i===11 ? "save the date" : "wish no. " + (i+1)}</small>
-      </div>
-    </div>
-  </button>`).join("");
+(function buildWishes(){
+  const grid = $("grid");
+  grid.textContent = "";
+  wishList.forEach((w, i) => {
+    w = w || {};
+    const isSpecial = i === specialIndex;
+    const frontLabel = isSpecial ? "the last wish" : "open me";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "card" + (isSpecial ? " special" : "");
+    btn.setAttribute("aria-label", (i+1) + ", " + frontLabel + " — wish " + (i+1) + " of " + wishTotal);
+    btn.setAttribute("aria-pressed", "false");
+    btn.addEventListener("click", () => flipWish(btn));
+    const inner = document.createElement("div"); inner.className = "inner";
+    const front = document.createElement("div"); front.className = "face front";
+    const num = document.createElement("div"); num.className = "num"; num.textContent = String(i+1);
+    const fSmall = document.createElement("small"); fSmall.textContent = frontLabel;
+    front.append(num, fSmall);
+    const back = document.createElement("div"); back.className = "face back";
+    const ico = document.createElement("div"); ico.className = "ico"; ico.textContent = w.ico == null ? "" : String(w.ico);
+    const p = document.createElement("p"); p.textContent = w.wish == null ? "" : String(w.wish);
+    const bSmall = document.createElement("small"); bSmall.textContent = isSpecial ? "just for us" : "wish no. " + (i+1);
+    back.append(ico, p, bSmall);
+    inner.append(front, back);
+    btn.appendChild(inner);
+    grid.appendChild(btn);
+  });
+})();
 
-function flipWish(el, i){
-  if(el.classList.contains("open")) return;
+function flipWish(el){
+  if(!el || el.classList.contains("open")) return;
   el.classList.add("open");
+  el.setAttribute("aria-pressed", "true");
   wishesOpened++;
-  $("count").textContent = wishesOpened + " of " + CONFIG.wishes.length + " opened";
-  $("fill").style.width = (wishesOpened / CONFIG.wishes.length * 100) + "%";
-  if(wishesOpened === CONFIG.wishes.length){
-    $("finalePanel").classList.add("show");
-    $("finalePanel").scrollIntoView({behavior:"smooth", block:"center"});
+  $("count").textContent = wishesOpened + " of " + wishTotal + " opened";
+  $("fill").style.width = (wishTotal ? (wishesOpened / wishTotal * 100) : 0) + "%";
+  if(wishTotal && wishesOpened >= wishTotal){
+    const panel = $("finalePanel");
+    panel.classList.add("show");
+    setTimeout(()=>{ panel.scrollIntoView({behavior:"smooth", block:"center"}); }, 1300);
   }
 }
 
@@ -465,16 +585,24 @@ let wishShown = false;
 function revealWish(e){
   if(wishShown) return;
   wishShown = true;
+  const btn = $("wishBtn");
+  const src = (e && e.currentTarget) || btn;
+  const r = src ? src.getBoundingClientRect() : null;
+  const x = r ? r.left + r.width/2 : window.innerWidth/2;
+  const y = r ? r.top + r.height/2 : window.innerHeight/2;
   $("wishReveal").classList.add("show");
-  $("wishBtn").style.display = "none";
+  if(btn) btn.style.display = "none";
   confetti(54);
-  if(e && e.currentTarget){
-    const r = e.currentTarget.getBoundingClientRect();
-    sparks(r.left + r.width/2, r.top + r.height/2, 16);
+  sparks(x, y, 16);
+  const box = document.querySelector(".wish-box");
+  if(box){
+    box.setAttribute("tabindex", "-1");
+    try{ box.focus({preventScroll: true}); }catch(err){}
   }
   setTimeout(()=>{
-    $("postcard").classList.add("show");
-    setTimeout(()=>{ $("postcard").scrollIntoView({behavior:"smooth", block:"center"}); }, 120);
+    const pc = $("postcard");
+    pc.classList.add("show");
+    setTimeout(()=>{ pc.scrollIntoView({behavior:"smooth", block:"center"}); }, 600);
   }, 900);
 }
 
@@ -525,12 +653,54 @@ function playPop(){
 
 /* ---------- music: plays perfect.mp3, falls back to a gentle chime ---------- */
 let audioCtx = null, playing = false, timer = null, audioEl = null, songBroken = false;
+const chimeNodes = [];
+function setSoundState(state, on){
+  const btn = $("soundBtn");
+  if(!btn) return;
+  btn.innerHTML = '<span aria-hidden="true">♪</span> Sound: <span id="soundState">' + state + '</span>';
+  btn.setAttribute("aria-pressed", on ? "true" : "false");
+}
+function ensureAudio(){
+  if(audioCtx) return audioCtx;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if(!Ctx) return null;
+  try{ audioCtx = new Ctx(); }catch(err){ audioCtx = null; }
+  return audioCtx;
+}
+function audioReady(){
+  const ctx = ensureAudio();
+  if(!ctx) return null;
+  if(ctx.state === "suspended"){ try{ ctx.resume(); }catch(err){} }
+  return ctx;
+}
+function stopChimeNodes(){
+  for(let i = chimeNodes.length - 1; i >= 0; i--){
+    const n = chimeNodes[i];
+    try{ n.osc.stop(); }catch(err){}
+    try{ n.osc.disconnect(); }catch(err){}
+    try{ n.gain.disconnect(); }catch(err){}
+  }
+  chimeNodes.length = 0;
+}
+function soundOffFromFailure(){
+  playing = false;
+  clearTimeout(timer); timer = null;
+  stopChimeNodes();
+  setSoundState("tap again", false);
+}
 function toggleSound(){
   if(playing){ stopSound(); return; }
   playing = true;
-  $("soundBtn").textContent = "♪ Sound: on";
+  setSoundState("on", true);
+  audioReady();
   if(trySong()) return;
-  startChime();
+  beginChime();
+}
+function beginChime(){
+  if(!startChime()){ soundOffFromFailure(); return; }
+  setTimeout(()=>{
+    if(playing && (!audioCtx || audioCtx.state !== "running")) soundOffFromFailure();
+  }, 400);
 }
 function trySong(){
   if(!CONFIG.musicSrc || songBroken) return false;
@@ -540,26 +710,29 @@ function trySong(){
     audioEl.volume = 0.6;
     audioEl.addEventListener("error", songError);
   }
-  const p = audioEl.play();
+  let p;
+  try{ p = audioEl.play(); }catch(err){ songError(); return false; }
   if(p && p.catch) p.catch(songError);
   return true;
 }
 function songError(){
   if(songBroken) return;
   songBroken = true;
-  if(audioEl) audioEl.pause();
-  if(playing) startChime();
+  if(audioEl){ try{ audioEl.pause(); }catch(err){} }
+  if(playing) beginChime();
 }
 function startChime(){
-  try {
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    if(audioCtx.state === "suspended") audioCtx.resume();
-  } catch(err){ return; }
+  const ctx = audioReady();
+  if(!ctx) return false;
+  clearTimeout(timer); timer = null;
   playLoop();
+  return true;
 }
 function playLoop(){
-  if(!playing) return;
-  const notes = CONFIG.musicNotes;
+  if(!playing || !audioCtx) return;
+  clearTimeout(timer); timer = null;
+  const notes = Array.isArray(CONFIG.musicNotes) ? CONFIG.musicNotes : [];
+  if(!notes.length) return;
   notes.forEach((freq, i)=>{
     const t = audioCtx.currentTime + i * 0.42;
     const osc = audioCtx.createOscillator();
@@ -571,13 +744,21 @@ function playLoop(){
     gain.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
     osc.connect(gain).connect(audioCtx.destination);
     osc.start(t); osc.stop(t + 0.65);
+    const node = { osc: osc, gain: gain };
+    chimeNodes.push(node);
+    osc.onended = () => {
+      const k = chimeNodes.indexOf(node);
+      if(k >= 0) chimeNodes.splice(k, 1);
+    };
   });
   timer = setTimeout(playLoop, notes.length * 0.42 * 1000 + 1200);
 }
 function stopSound(){
-  playing = false; clearTimeout(timer); timer = null;
-  if(audioEl) audioEl.pause();
-  $("soundBtn").textContent = "♪ Sound: off";
+  playing = false;
+  clearTimeout(timer); timer = null;
+  stopChimeNodes();
+  if(audioEl){ try{ audioEl.pause(); }catch(err){} }
+  setSoundState("off", false);
 }
 </script>
 </body>
