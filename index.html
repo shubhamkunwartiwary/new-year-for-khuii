@@ -179,7 +179,7 @@
         <p id="introMsg"></p>
         <div class="flip" id="flip"></div>
         <p class="cd-label" id="cdLabel">until the new year</p>
-        <button class="btn" onclick="go('s-memories')">Open your postbox ✦</button>
+        <button class="btn" onclick="go('s-memories')">Open your postbox</button>
         <p class="hint">Psst. Tap the flying lamps ✦</p>
       </div>
     </section>
@@ -213,7 +213,7 @@
           </div>
         </div>
         <p class="hint" id="letterHint">Tap the envelope to open it</p>
-        <button class="btn" id="toWishes" style="display:none" onclick="go('s-wishes')">See my 12 little wishes for us ✦</button>
+        <button class="btn" id="toWishes" style="display:none" onclick="go('s-wishes')">See my 12 little wishes for us</button>
       </div>
     </section>
 
@@ -231,7 +231,7 @@
           <h2>A date, saved for us</h2>
           <div class="date" id="savedDate"></div>
           <p>All 12 wishes opened. Ready for the last part?</p>
-          <button class="btn" onclick="go('s-finale')">One last thing… ✦</button>
+          <button class="btn" onclick="go('s-finale')">One last thing…</button>
         </div>
       </div>
     </section>
@@ -242,7 +242,7 @@
         <div class="eyebrow" id="finaleLine">For you</div>
         <h1 id="finaleTitle">Happy New Year, <em id="finaleName"></em>!</h1>
         <p id="finaleMsg"></p>
-        <button class="btn wish-btn-margin" id="wishBtn" onclick="revealWish(event)">Tap for your wish ✦</button>
+        <button class="btn wish-btn-margin" id="wishBtn" onclick="revealWish(event)">Tap for your wish</button>
 
         <div class="wish-reveal" id="wishReveal">
           <div class="wish-box">
@@ -437,7 +437,7 @@ $("grid").innerHTML = CONFIG.wishes.map((w,i)=>`
     <div class="inner">
       <div class="face front">
         <div class="num">${i+1}</div>
-        <small>${i===11 ? "the last wish ✦" : "open me"}</small>
+        <small>${i===11 ? "the last wish" : "open me"}</small>
       </div>
       <div class="face back">
         <div class="ico">${w.ico}</div>
